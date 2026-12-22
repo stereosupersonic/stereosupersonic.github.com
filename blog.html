@@ -1,0 +1,35 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+nav_order: 1
+---
+{%- assign current = "" | split: "" -%}
+{%- assign archive = "" | split: "" -%}
+{%- for post in site.posts -%}
+  {%- assign year = post.date | date: "%Y" | plus: 0 -%}
+  {%- if year > site.archive_until -%}
+    {%- assign current = current | push: post -%}
+  {%- else -%}
+    {%- assign archive = archive | push: post -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign first_year = archive.last.date | date: "%Y" -%}
+{%- assign current_from = site.archive_until | plus: 1 -%}
+{%- assign current_caption = "Entries since " | append: current_from -%}
+{%- assign archive_caption = "Entries " | append: first_year | append: "–" | append: site.archive_until -%}
+
+<header class="Board-intro">
+  <h1 class="Board-title">All entries</h1>
+  {% include legend.html %}
+</header>
+
+<section class="Board" aria-labelledby="current-heading">
+  <h2 class="Board-heading" id="current-heading">Since {{ current_from }}</h2>
+  {% include timetable.html posts=current caption=current_caption %}
+</section>
+
+<section class="Board is-archive" aria-labelledby="archive-heading">
+  <h2 class="Board-heading" id="archive-heading">{{ first_year }}–{{ site.archive_until }}</h2>
+  {% include timetable.html posts=archive caption=archive_caption %}
+</section>

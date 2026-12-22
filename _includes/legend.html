@@ -1,0 +1,6 @@
+<ul class="Legend" aria-label="Kinds of entries">
+  {%- assign kinds = "daily,book,podcast,article" | split: "," -%}
+  {%- for kind in kinds %}
+  <li class="Legend-item">{% include kind.html kind=kind decorative=true %}{{ kind | capitalize }}</li>
+  {%- endfor %}
+</ul>
