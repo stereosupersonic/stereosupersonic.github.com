@@ -1,10 +1,8 @@
 ---
 layout: post
+kind: article
 title: Make it OpenSource
 ---
-
-{{ page.title }}
-================
 
 this is a small checklist for open sourcing a project on Github
 

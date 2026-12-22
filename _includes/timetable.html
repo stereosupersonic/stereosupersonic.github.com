@@ -1,0 +1,24 @@
+{%- comment -%}
+  A timetable of posts: date, kind mark and title per row.
+  include.posts: the posts to list. include.limit: the most rows to show (all when
+  left out). include.caption: the table caption.
+  The site's newest post is the one highlighted row wherever it appears.
+{%- endcomment -%}
+{%- assign newest = site.posts.first -%}
+{%- assign rows = include.limit | default: include.posts.size -%}
+<table class="Timetable">
+  <caption>{{ include.caption }}</caption>
+  <colgroup><col class="Timetable-dateColumn"><col class="Timetable-kindColumn"><col></colgroup>
+  <thead>
+    <tr><th scope="col">Date</th><th scope="col">Kind</th><th scope="col">Entry</th></tr>
+  </thead>
+  <tbody>
+    {%- for post in include.posts limit: rows %}
+    <tr class="Timetable-row{% if post.url == newest.url %} is-newest{% endif %}">
+      <td class="Timetable-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%Y-%m-%d" }}</time></td>
+      <td class="Timetable-kind">{% include kind.html kind=post.kind %}</td>
+      <td class="Timetable-entry"><a class="Timetable-link" href="{{ post.url | relative_url }}">{{ post.title }}</a>{% if post.url == newest.url %} <span class="Timetable-newest">Newest</span>{% endif %}</td>
+    </tr>
+    {%- endfor %}
+  </tbody>
+</table>

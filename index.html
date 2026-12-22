@@ -1,17 +1,36 @@
 ---
 layout: default
-title: Michael Deimel
-site.title: Michael Deimel
-site.description: Michael description
 ---
+{%- assign articles = site.posts | where: "kind", "article" -%}
+{%- assign notes = site.posts | where_exp: "post", "post.kind != 'article'" -%}
 
-<div id="home">
+<section class="Intro" aria-label="About this site">
+  <p class="Intro-text">I’m Michael Deimel. I plan to write something most days: a thing I learned, a book, a podcast, or a longer article.</p>
+</section>
 
-  <h1>Posts</h1>
-  <ul class="posts">
-    {% for post in site.posts %}
-      <li><span>{{ post.date | date_to_string }}</span> &raquo; <a href="{{ post.url }}">{{ post.title }}</a></li>
-    {% endfor %}
+<section class="Board" aria-labelledby="articles-heading">
+  <h2 class="Board-heading" id="articles-heading">Articles</h2>
+  {% include timetable.html posts=articles limit=site.home_rows caption="Newest articles" %}
+  <div class="Board-foot">
+    {% include legend.html %}
+    <a class="Board-more" href="{{ '/blog/' | relative_url }}">All entries</a>
+  </div>
+</section>
+
+<section class="Board" aria-labelledby="notes-heading">
+  <h2 class="Board-heading" id="notes-heading">Notes</h2>
+  {%- if notes.size > 0 %}
+  {% include timetable.html posts=notes limit=site.home_rows caption="Newest notes" %}
+  {%- else %}
+  <p class="Board-empty">No notes yet. Daily notes, books and podcasts will show up here.</p>
+  {%- endif %}
+</section>
+
+<section class="Board" aria-labelledby="projects-heading">
+  <h2 class="Board-heading" id="projects-heading">Projects</h2>
+  <ul class="Projects">
+    {%- for project in site.projects %}
+    <li><a href="{{ project.url }}">{{ project.name }}</a></li>
+    {%- endfor %}
   </ul>
-
-</div>
+</section>

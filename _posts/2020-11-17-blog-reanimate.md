@@ -1,10 +1,8 @@
 ---
 layout: post
+kind: article
 title: My blog goes on
 ---
-
-{{ page.title }}
-================
 
 After this blog had a longer hibernation, I will try to write something more often.
 

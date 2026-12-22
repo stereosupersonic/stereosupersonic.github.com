@@ -1,10 +1,8 @@
 ---
 layout: post
+kind: article
 title: Create a blog post
 ---
-
-{{ page.title }}
-================
 
 <p class="meta">27. November 2014 - Wartenberg</p>
 

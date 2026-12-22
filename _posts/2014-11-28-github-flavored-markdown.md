@@ -1,10 +1,8 @@
 ---
 layout: post
+kind: article
 title: Github Flavored Markdown
 ---
-
-{{ page.title }}
-================
 
 <p class="meta">28. November 2014 - Wartenberg</p>
 

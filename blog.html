@@ -1,0 +1,30 @@
+---
+layout: default
+title: Blog
+permalink: /blog/
+nav_order: 1
+---
+{%- assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" -%}
+{%- assign latest = years.first -%}
+{%- assign latest_caption = "Entries " | append: latest.name -%}
+
+<header class="Board-intro">
+  <h1 class="Board-title">All entries</h1>
+  {% include legend.html %}
+</header>
+
+<section class="Board" aria-labelledby="latest-heading">
+  <h2 class="Board-heading" id="latest-heading">{{ latest.name }}</h2>
+  {% include timetable.html posts=latest.items caption=latest_caption %}
+</section>
+
+{%- if years.size > 1 %}
+<section class="Board is-archive" aria-labelledby="old-heading">
+  <h2 class="Board-heading" id="old-heading">Old</h2>
+  {%- for year in years offset: 1 %}
+  {%- assign year_caption = "Entries " | append: year.name %}
+  <h3 class="Board-year">{{ year.name }}</h3>
+  {% include timetable.html posts=year.items caption=year_caption %}
+  {%- endfor %}
+</section>
+{%- endif %}

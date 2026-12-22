@@ -1,5 +1,5 @@
 safe:         false
-exclude:      ['Rakefile','TODO','README.md', 'AGENTS.md', 'PRODUCT.md', 'Gemfile',' Gemfile.lock']
+exclude:      ['Rakefile','TODO','README.md', 'AGENTS.md', 'PRODUCT.md', 'DESIGN.md', 'Gemfile',' Gemfile.lock']
 encoding:     "utf-8"
 
 highlighter: rouge
@@ -7,11 +7,37 @@ lsi:         false
 
 markdown: kramdown
 
-theme: jekyll-theme-hacker
-
-title: Michael Deimels Blog
-description: No comment
-show_downloads: false
+title: Michael Deimel
+description: Notes, books, podcasts and articles by Michael Deimel.
+lang: en
 url: https://deimel.de
 plugins:
   - jekyll-feed
+  - jekyll-seo-tag
+
+# Rows each home page timetable shows; the full list lives on /blog.
+home_rows: 6
+
+author:
+  name: Michael Deimel
+  email: michael@deimel.de
+
+contact:
+  - label: Email
+    url: mailto:michael@deimel.de
+  - label: GitHub
+    url: https://github.com/stereosupersonic
+  - label: LinkedIn
+    url: https://www.linkedin.com/in/michael-deimel-8a404b17b
+  - label: Xing
+    url: https://www.xing.com/profile/Michael_Deimel
+  - label: RSS
+    url: /feed.xml
+
+projects:
+  - name: Podi
+    url: https://github.com/stereosupersonic/podi
+  - name: Today I Learned
+    url: https://github.com/stereosupersonic/til
+  - name: Chickenhouse
+    url: https://github.com/stereosupersonic/chickenhouse

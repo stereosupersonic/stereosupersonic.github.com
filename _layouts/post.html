@@ -1,8 +1,24 @@
 ---
 layout: default
 ---
+<article class="Entry">
+  <header class="Entry-head">
+    <p class="Entry-date"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
+    <p class="Entry-kind">{% include kind.html kind=page.kind %}</p>
+    <h1 class="Entry-title">{{ page.title }}</h1>
+  </header>
 
-<div id="post">
-  {{ content }}
-</div>
+  <div class="Entry-body Prose">
+    {{ content }}
+  </div>
 
+  <nav class="Entry-nav" aria-label="More entries">
+    {%- if page.previous %}
+    <p class="Entry-navItem"><span class="Entry-navLabel">Earlier</span> <a href="{{ page.previous.url | relative_url }}">{{ page.previous.title }}</a></p>
+    {%- endif %}
+    {%- if page.next %}
+    <p class="Entry-navItem"><span class="Entry-navLabel">Later</span> <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}</a></p>
+    {%- endif %}
+    <p class="Entry-navItem"><a class="Entry-all" href="{{ '/blog/' | relative_url }}">All entries</a></p>
+  </nav>
+</article>
