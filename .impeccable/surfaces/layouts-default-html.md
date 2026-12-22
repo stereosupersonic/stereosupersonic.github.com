@@ -16,7 +16,7 @@ Open decisions: home page projects (draft: Podi, Today I Learned, Chickenhouse),
 
 - THESIS: The site is a station wall timetable for one writer: every entry is a departure with a date, a kind and a title. It refuses the category default of a centred column of post cards under a name.
 - OWN-WORLD: Timetable yellow sheet in the frame, black ink, white reading paper; one signal red reserved for the single highlighted newest row. Semi-condensed grotesk with tabular figures for frame, dates and headings; a calm serif reading face for running text. Hairline rules between rows, heavy rule under the masthead, authored SVG footnote marks for the four kinds, explained in a legend. Night sheet: near-black ground, yellow ink in the frame, warm white text in the column.
-- STORY: The reader sees whose timetable this is, finds the newest entry at once, reads a post in a plain column, and can see all entries and the earlier timetable period on /blog.
+- STORY: The reader sees whose timetable this is, finds the newest entry at once, reads a post in a plain column, and can see all entries on /blog: the latest year in full, older years under Old.
 - FIRST VIEWPORT: Yellow masthead band across the full width: "Michael Deimel" set large as the station name, a short line under it, nav (Blog, Now, Uses, About) at the right edge. Below on white: a timetable table with a heavy header row (Date, Kind, Entry), the newest row highlighted in red, a fixed number of rows, and a link to the full timetable.
 - FORM: wall timetable, position 4 of 7 in the grounded list, seed:b892e76ad281c51f
 - FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

@@ -184,7 +184,7 @@ Both families are self-hosted from `assets/fonts` as woff2, split into latin and
 - **Station, home** (700, fluid clamp(3rem, 10vw, 6rem), line-height 0.92, -0.02em): The name on the home sign band.
 - **Station** (700, fluid clamp(1.75rem, 4vw, 2.5rem), line-height 1, -0.01em): The name on every other page.
 - **Headline** (700, fluid clamp(2rem, 4.5vw, 3.25rem), line-height 1.05, -0.01em, balanced): Post and page titles. The /blog page title uses clamp(2rem, 5vw, 3rem) at line-height 1.1.
-- **Title** (700, 1.625rem, line-height 1.1): Board headings (Articles, Notes, Projects, Since 2021). Prose h2 1.75rem, h3 1.375rem, h4 1.1875rem, all 700 at line-height 1.15.
+- **Title** (700, 1.625rem, line-height 1.1): Board headings (Articles, Notes, Projects, the latest year and Old on /blog). Year headings inside Old are 1.25rem. Prose h2 1.75rem, h3 1.375rem, h4 1.1875rem, all 700 at line-height 1.15.
 - **Entry** (500, 1.3125rem, line-height 1.3): Timetable entry titles; also the project list.
 - **Date** (700, 1.125rem, tabular figures, ISO format YYYY-MM-DD): Timetable and entry dates.
 - **Frame** (500, 1.25rem): Masthead nav, entry nav links; legend and colophon links at 1.125 to 1.1875rem.
@@ -205,7 +205,7 @@ The timetable's three columns are the grid of every page: Date (7.25rem), Kind (
 
 Vertical rhythm: main padding clamp(2rem, 5vw, 3.5rem) on top, clamp(3rem, 7vw, 5rem) at the bottom; boards are spaced clamp(2.5rem, 5vw, 3.5rem) apart; a heading sits 0.75rem above its rule or header row; timetable rows are padded 0.7rem; prose blocks are spaced 1.1em.
 
-The home page has a hard row budget: each timetable shows `home_rows` rows (6, in `_config.yml`), and the full list lives on /blog. Posts up to `archive_until` (2020) form the earlier period on /blog.
+The home page has a hard row budget: each timetable shows `home_rows` rows (6, in `_config.yml`), and the full list lives on /blog. On /blog the most recent year with entries is shown in full; every earlier year sits under "Old", grouped by year.
 
 One breakpoint, `max-width: 40rem`: the intro and body drop the column offset; each timetable row becomes a grid with date and kind on one line and the entry below; the header row is visually hidden but kept for screen readers; the post head puts date and kind on one line and the title below.
 
@@ -220,7 +220,7 @@ Flat. No `box-shadow` anywhere; depth comes from solid fills (sign band, header 
 
 **Rule Vocabulary:**
 - **Band rule** (6px solid): under the masthead (`--rule-strong`) and over the colophon (Timetable Yellow).
-- **Strong rule** (2px solid `--rule-strong`): opens a block without a header row: Notes when empty, Projects, the post head's foot, the entry nav, the archive header.
+- **Strong rule** (2px solid `--rule-strong`): opens a block without a header row: Notes when empty, Projects, the post head's foot, the entry nav, each year heading under Old.
 - **Hairline** (1px solid `--rule`): between timetable rows, under prose tables, around code blocks, prose `hr`.
 
 ### Named Rules
@@ -238,9 +238,9 @@ Kind marks are authored 20x20 SVG line drawings (stroke 1.6, round caps and join
 The station sign: a full-width band in `--sheet` with `--sheet-ink` text and a 6px `--rule-strong` rule beneath. The name links home and is set as the Station role (Station, home on the home page, with taller padding clamp(2.5rem, 7vw, 5rem) above). Nav sits at the right edge, baseline-aligned, Frame role. Nav links carry no underline; hover and `aria-current="page"` show a 3px underline offset 0.25em. Nav lists only pages that exist, ordered by `nav_order`.
 
 ### Timetable
-The signature component: a fixed-layout table (`.Timetable`) with a hidden caption and a header row Date, Kind, Entry. Header cells: `--head` fill, `--head-ink` text, Label role. Rows: date (Date role, nowrap), kind mark, entry link (Entry role, no underline, underline on hover). 1px hairline between rows.
+The signature component: a fixed-layout table (`.Timetable`) with a hidden caption, column widths set on its `colgroup`, and a header row Date, Kind, Entry. Header cells: `--head` fill, `--head-ink` text, Label role. Rows: date (Date role, nowrap), kind mark, entry link (Entry role, no underline, underline on hover). 1px hairline between rows.
 - **Newest row** (`.Timetable-row.is-newest`): signal-red fill and white text, and the entry carries an uppercase "Newest" label with a 1.5px border, so the state never depends on colour alone. Only the site's newest post gets it.
-- **Archive variant** (`.Board.is-archive`): the header row loses its fill and sits between a 2px rule above and a 1px rule below in `--text`, so the earlier period reads as the quieter board.
+- **Old variant** (`.Board.is-archive`): the earlier years on /blog. Each year gets a heading (`.Board-year`) over a 2px rule and its own table, whose header row is hidden visually (still read by screen readers), so the old entries read as a quiet list by year.
 
 ### Legend
 A wrapped inline list of the four kind marks, each with its name (Frame, 500, 1.125rem). It sits at the foot of the home Articles board beside "All entries" and at the top of /blog. Any page that shows kind marks shows the legend.
