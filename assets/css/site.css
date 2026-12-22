@@ -498,9 +498,6 @@ a:hover {
   margin-left: calc(var(--col-date) + var(--col-kind));
   padding-inline: var(--cell);
   max-width: calc(var(--measure) + 2 * var(--cell));
-}
-
-.Entry-body {
   padding-top: 2rem;
 }
 
