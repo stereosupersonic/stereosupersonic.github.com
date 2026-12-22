@@ -1,10 +1,8 @@
 ---
 layout: post
+kind: article
 title: Starting over
 ---
-
-{{ page.title }}
-================
 
 This site is starting over. It will be a small, personal site with plain pages.
 

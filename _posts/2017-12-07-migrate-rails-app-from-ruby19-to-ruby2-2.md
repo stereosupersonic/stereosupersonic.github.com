@@ -1,10 +1,8 @@
 ---
 layout: post
+kind: article
 title: Migrate a Rails Application from ruby 1.9.3 to ruby 2.2
 ---
-
-{{ page.title }}
-================
 
 As first step to migrate all Rails 3 application to 5.1, we moved
 from ruby 1.9.3 to ruby 2.2.
