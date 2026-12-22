@@ -8,6 +8,7 @@
 {%- assign rows = include.limit | default: include.posts.size -%}
 <table class="Timetable">
   <caption>{{ include.caption }}</caption>
+  <colgroup><col class="Timetable-dateColumn"><col class="Timetable-kindColumn"><col></colgroup>
   <thead>
     <tr><th scope="col">Date</th><th scope="col">Kind</th><th scope="col">Entry</th></tr>
   </thead>

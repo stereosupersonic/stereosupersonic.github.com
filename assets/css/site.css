@@ -341,11 +341,11 @@ a:hover {
   padding: 0.4rem var(--cell);
 }
 
-.Timetable th:nth-child(1) {
+.Timetable-dateColumn {
   width: var(--col-date);
 }
 
-.Timetable th:nth-child(2) {
+.Timetable-kindColumn {
   width: var(--col-kind);
 }
 
@@ -405,11 +405,23 @@ a:hover {
   vertical-align: 0.15em;
 }
 
-.Board.is-archive .Timetable th {
-  background: transparent;
-  color: var(--text);
-  border-top: 2px solid var(--rule-strong);
-  border-bottom: 1px solid var(--rule-strong);
+.Board.is-archive .Timetable thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.Board-year {
+  margin: 1.5rem 0 0;
+  padding: 0 var(--cell) 0.35rem;
+  border-bottom: 2px solid var(--rule-strong);
+  font-family: var(--frame);
+  font-weight: 700;
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
 }
 
 /* Legend for the kind marks */

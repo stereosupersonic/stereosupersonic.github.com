@@ -18,9 +18,6 @@ plugins:
 # Rows each home page timetable shows; the full list lives on /blog.
 home_rows: 6
 
-# Posts up to this year form the earlier timetable period on /blog.
-archive_until: 2020
-
 author:
   name: Michael Deimel
   email: michael@deimel.de
