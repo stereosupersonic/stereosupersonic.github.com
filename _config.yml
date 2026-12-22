@@ -1,5 +1,5 @@
 safe:         false
-exclude:      ['Rakefile','TODO','README.md', 'Gemfile',' Gemfile.lock']
+exclude:      ['Rakefile','TODO','README.md', 'AGENTS.md', 'PRODUCT.md', 'Gemfile',' Gemfile.lock']
 encoding:     "utf-8"
 
 highlighter: rouge
