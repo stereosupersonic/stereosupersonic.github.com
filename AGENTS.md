@@ -41,8 +41,3 @@ is fine.
 - Published post URLs never change.
 - No search, comments, tags or analytics.
 - Use only plugins that GitHub Pages supports.
-
-## Plan
-
-- [#15](https://github.com/stereosupersonic/stereosupersonic.github.com/issues/15): the site
-- [#16](https://github.com/stereosupersonic/stereosupersonic.github.com/issues/16): posts from voice messages
