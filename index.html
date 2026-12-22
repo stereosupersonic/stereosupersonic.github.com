@@ -11,6 +11,10 @@ layout: default
 <section class="Board" aria-labelledby="articles-heading">
   <h2 class="Board-heading" id="articles-heading">Articles</h2>
   {% include timetable.html posts=articles limit=site.home_rows caption="Newest articles" %}
+  <div class="Board-foot">
+    {% include legend.html %}
+    <a class="Board-more" href="{{ '/blog/' | relative_url }}">All entries</a>
+  </div>
 </section>
 
 <section class="Board" aria-labelledby="notes-heading">
@@ -21,8 +25,6 @@ layout: default
   <p class="Board-empty">No notes yet. Daily notes, books and podcasts will show up here.</p>
   {%- endif %}
 </section>
-
-<p class="Board-more"><a href="{{ '/blog/' | relative_url }}">All entries</a></p>
 
 <section class="Board" aria-labelledby="projects-heading">
   <h2 class="Board-heading" id="projects-heading">Projects</h2>

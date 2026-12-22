@@ -21,4 +21,9 @@ Open decisions: home page projects (draft: Podi, Today I Learned, Chickenhouse),
 - FORM: wall timetable, position 4 of 7 in the grounded list, seed:b892e76ad281c51f
 - FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"
 
+Adaptations in the build:
+- The masthead band holds only the station name. The contract's "short line under it" has no approved copy; Michael's intro sentence is reading text, so it opens the white reading column under the band instead of sitting in the frame.
+- The nav lists only pages that exist. /now, /uses and /about join it (via nav_order) once Michael has written them.
+- The kind legend sits at the foot of the home articles timetable, next to the link to all entries, and at the top of /blog.
+
 Raises (from declined challengers): day and night as complete named sheets, state never by colour alone (stage horizon); one column grid rules every block (folded sheet); sections in a fixed order (mid-century magazine); home has a hard row budget (mixtape card); one highlight only, the newest row (hand-drawn zine); kind is a mark, not a hue (film bench).
